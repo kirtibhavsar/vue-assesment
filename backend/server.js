@@ -9,13 +9,72 @@ app.get('/', (req, res) => {
 });
 
 const accountTypeData = [
-  { name: "Retail Banking", description: "Services for individual consumers including savings and loans", parent: "" },
-  { name: "Savings Accounts", description: "Standard personal savings accounts with interest", parent: "Retail Banking" },
-  { name: "Checking Accounts", description: "Everyday transaction and debit card accounts", parent: "Retail Banking" },
-  { name: "Personal Loans", description: "Unsecured personal loans for varied expenses", parent: "Retail Banking" },
-  { name: "Standard Savings", description: "Basic tiered-interest savings account", parent: "Savings Accounts" },
-  { name: "High-Yield Savings", description: "Online-focused savings account with a higher APY", parent: "Savings Accounts" },
-  { name: "Student Savings", description: "Zero-fee savings account tailored for students", parent: "Savings Accounts" }
+    {
+    "name":"A",
+    "description":"This is a description of A", "parent":""
+    },
+    {
+    "name":"B",
+    "description":"This is a description of B", "parent":"A"
+    },
+    {
+    "name":"C",
+    "description":"This is a description of C", "parent":"A"
+    },
+    {
+    "name":"D",
+    "description":"This is a description of D", "parent":"A"
+    },
+    {
+    "name":"B-1",
+    "description":"This is a description of B-1", "parent":"B"
+    },
+    {
+    "name":"B-2",
+    "description":"This is a description of B-2", "parent":"B"
+    },
+    {
+    "name":"B-3",
+    "description":"This is a description of B-3", "parent":"B"
+    }
+    ];
+
+const rawData = [
+  {
+    "name": "Retail Banking",
+    "description": "Services for individual consumers including savings and loans",
+    "parent": ""
+  },
+  {
+    "name": "Savings Accounts",
+    "description": "Standard personal savings accounts with interest",
+    "parent": "Retail Banking"
+  },
+  {
+    "name": "Checking Accounts",
+    "description": "Everyday transaction and debit card accounts",
+    "parent": "Retail Banking"
+  },
+  {
+    "name": "Personal Loans",
+    "description": "Unsecured personal loans for varied expenses",
+    "parent": "Retail Banking"
+  },
+  {
+    "name": "Standard Savings",
+    "description": "Basic tiered-interest savings account",
+    "parent": "Savings Accounts"
+  },
+  {
+    "name": "High-Yield Savings",
+    "description": "Online-focused savings account with a higher APY",
+    "parent": "Savings Accounts"
+  },
+  {
+    "name": "Student Savings",
+    "description": "Zero-fee savings account tailored for students",
+    "parent": "Savings Accounts"
+  }
 ];
 
 function buildTree(data) {
@@ -36,7 +95,7 @@ function buildTree(data) {
 
 app.get('/api/graph', (req, res) => {
     //res.json(accountTypeData);
-    const treeData = buildTree(accountTypeData);
+    const treeData = rawData; // Use rawData for the graph
     res.json(treeData);
 
 });
