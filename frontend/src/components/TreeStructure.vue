@@ -10,6 +10,7 @@ import type { GraphNode } from '../types/graph';
 
 const props = defineProps<{
   data: GraphNode[];
+  node: GraphNode | null
 }>();
 
 const emit = defineEmits<{
@@ -19,7 +20,7 @@ const emit = defineEmits<{
 const chartContainer = ref<HTMLElement | null>(null);
 const updateChart = () => {
   if (chartContainer.value) {
-    renderD3Tree(chartContainer.value, props.data, (node) => {
+    renderD3Tree(chartContainer.value, props.data, props.node, (node) => {
       emit('node-click', node);
     });
   }
@@ -29,7 +30,7 @@ onMounted(() => {
   updateChart();
 });
 
-watch(() => props.data, () => {
+watch([() => props.data, () => props.node], () => {
   updateChart();
 }, { deep: true });
 

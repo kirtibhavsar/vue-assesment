@@ -27,6 +27,7 @@ const selectType = (node: AccHierarchy) => {
       <p class="dashboard-subtitle">Click on any node in the chart below to view its details</p>
         <TreeStructure 
         :data="treeData"
+        :node="selectedNode"
         @node-click="openModel"
         />
 

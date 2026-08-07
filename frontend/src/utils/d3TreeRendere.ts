@@ -4,6 +4,7 @@ import type { GraphNode } from '../types/graph';
 export function renderD3Tree(
   container: HTMLElement,
   data: GraphNode[],
+  node: GraphNode | null,
   onNodeClick: (node: GraphNode) => void
 ): void {
   if (!data.length || !container) return;
@@ -68,9 +69,9 @@ export function renderD3Tree(
     .attr('x', d => -getBoxWidth(d as d3.HierarchyPointNode<GraphNode>) / 2)
     .attr('y', -20)
     .attr('rx', 4)
-    .attr('fill', '#57c2d4')
-    .attr('stroke', '#358599')
-    .attr('stroke-width', 2);
+    .attr('fill', d => (node && node.name === d.data.name ? '#ff4757' : '#57c2d4'))
+    .attr('stroke', d => (node && node.name === d.data.name ? '#c0392b' : '#358599'))
+    .attr('stroke-width', d => (node && node.name === d.data.name ? 3 : 2));
 
   nodes.append('text')
     .attr('dy', '0.32em')
