@@ -29,6 +29,7 @@ defineEmits<{
     justify-content: center;
     align-items: center;
     border: 1px solid black;
+    margin: 0;
 }
 
 .modal-content {
@@ -36,7 +37,7 @@ defineEmits<{
   padding: 20px; 
   height: auto;
   width: max-content;
-  position: absolute;
+  position: fixed;
   left: 25px;
   bottom:20px;
   border-radius: 12px;
